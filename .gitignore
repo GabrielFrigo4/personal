@@ -106,7 +106,7 @@ id_ed25519*
 # PROJECT & STACK SPECIFIC ARTIFACTS
 # ================================================================
 Identity/Resumes/
-Labs/Computer Systems/
-Labs/Symbolic Sorcery/
-Labs/ArqZoo/
-Engines/Ollama Vision/
+Laboratory/Computer Systems/
+Laboratory/Symbolic Sorcery/
+Laboratory/ArqZoo/
+Tools/Ollama Vision/

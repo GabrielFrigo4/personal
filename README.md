@@ -1,6 +1,6 @@
 # 🚀 Personal Hub
 
-> **Orquestrador Federado de Projetos Autorais, Engines Gráficas, Sistemas & Laboratórios**<br />
+> **Orquestrador Federado de Computação Gráfica, Sistemas, Ferramentas & Laboratório**<br />
 > _O quartel-general de desenvolvimento autoral e exploração de sistemas de Gabriel Frigo._
 
 <div align="center">
@@ -8,7 +8,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![C / C++](https://img.shields.io/badge/Language-C_%2F_C++-00599C?logo=cplusplus&logoColor=white)](Systems/)
 [![Rust](https://img.shields.io/badge/Language-Rust-DEA584?logo=rust&logoColor=white)](Systems/Orb%20Kernel/)
-[![CI](https://github.com/GabrielFrigo4/personal/actions/workflows/submodules.yml/badge.svg)](https://github.com/GabrielFrigo4/personal/actions/workflows/submodules.yml)
+[![CI](https://github.com/GabrielFrigo4/personal/actions/workflows/ci.yml/badge.svg)](https://github.com/GabrielFrigo4/personal/actions/workflows/ci.yml)
 [![Ecosystem](https://img.shields.io/badge/Ecosystem-Federated_Hub-purple.svg)](https://github.com/GabrielFrigo4)
 
 </div>
@@ -17,17 +17,17 @@
 
 ## 📖 Visão Geral
 
-O repositório **Personal** reúne projetos autorais de engenharia, motores gráficos, protocolos de rede, bibliotecas de sistema e experimentações de arquitetura. Ele é estruturado em **5 categorias modulares limpas**:
+O repositório **Personal** reúne projetos autorais de computação gráfica, engenharia de sistemas, ferramentas especializadas, laboratórios de ciência da computação e identidade digital. Ele é estruturado em **5 categorias modulares limpas**:
 
 ```mermaid
 flowchart TD
     subgraph PH ["🚀 Personal Hub"]
         direction TB
-        ENG["🎮 Engines<br/>RNG Engine (SDL3 / WebGPU / OpenGL) • Ollama Vision (Gemma + OpenCV)"]
-        SYS["⚙️ Systems<br/>Posix Socket • BSD Lib (C23) • BSD Emacs • Orb Kernel (Rust+Lua)"]
-        LAB["🔬 Labs<br/>Computer Systems • Symbolic Sorcery • ArqZoo"]
+        GFX["🎨 Graphics<br/>RNG Engine (C23/C++23 • SDL3 • Lua) • PyForm (Python • ModernGL)"]
+        SYS["⚙️ Systems<br/>Posix Socket • BSD Library (C23) • BSD Emacs (C23/SDL3) • Orb Kernel (Rust+Lua)"]
+        TLS["🛠️ Tools<br/>Ollama Vision (Python • OpenCV • Gemma 4 • PyQt6)"]
+        LAB["🔬 Laboratory<br/>Computer Systems • Symbolic Sorcery • ArqZoo"]
         IDN["🌐 Identity<br/>Portfolio • Profile • Resumes"]
-        OSS["📦 OSS<br/>PackageKit Upstream"]
     end
 ```
 
@@ -35,22 +35,21 @@ flowchart TD
 
 ## 🧩 Os Componentes do Personal
 
-| Categoria      | Módulo                                        | Foco & Responsabilidade                       | Tecnologias                   | Acesso / Repositório                                                            |
-| :------------- | :-------------------------------------------- | :-------------------------------------------- | :---------------------------- | :------------------------------------------------------------------------------ |
-| **`Engines`**  | [**`RNG Engine`**](Engines/RNG%20Engine/)     | Engine e jogo em computação gráfica moderna   | C/C++, SDL3, WebGPU, OpenGL   | [`GabrielFrigo4/rng-engine`](https://github.com/GabrielFrigo4/rng-engine)       |
-|                | **`Ollama Vision`**                           | Pipeline paleográfico local de manuscritos    | Python, OpenCV, Ollama, Gemma | 🔒 Privado (clonável via `make clone`)                                          |
-| **`Games`**    | [**`PyForm`**](Games/PyForm/)                 | Motor gráfico e formas procedurais            | Python 3.12, ModernGL, GLFW   | [`GabrielFrigo4/pyform`](https://github.com/GabrielFrigo4/pyform)               |
-| **`Systems`**  | [**`Posix Socket`**](Systems/Posix%20Socket/) | Servidor HTTP concorrente explorando FDs      | C, POSIX.1, kqueue/epoll      | [`GabrielFrigo4/unix-sock`](https://github.com/GabrielFrigo4/unix-sock)         |
-|                | [**`BSD Lib`**](Systems/BSD%20Lib/)           | Standard BSD Libraries em C23                 | C23, bmake, BSD 3-Clause      | [`GabrielFrigo4/SBL`](https://github.com/GabrielFrigo4/SBL)                     |
-|                | [**`BSD Emacs`**](Systems/BSD%20Emacs/)       | Manifesto e arquitetura da nova máquina       | Elisp, C, Markdown            | [`GabrielFrigo4/bsd-emacs`](https://github.com/GabrielFrigo4/bsd-emacs)         |
-|                | [**`Orb Kernel`**](Systems/Orb%20Kernel/)     | Microkernel assíncrono para Lua               | Rust, Tokio, Lua 5.5          | [`GabrielFrigo4/orb`](https://github.com/GabrielFrigo4/orb)                     |
-| **`Labs`**     | **`Computer Systems`**                        | CS:APP Attack Lab e binários                  | C, Assembly, GDB              | 🔒 Privado (clonável via `make clone`)                                          |
-|                | **`Symbolic Sorcery`**                        | Computação simbólica e homoiconicidade        | Common Lisp, SBCL             | 🔒 Privado (clonável via `make clone`)                                          |
-|                | **`ArqZoo`**                                  | Estruturas de dados de lote e fluxo           | Rust, Cargo                   | 🔒 Privado (clonável via `make clone`)                                          |
-| **`Identity`** | [**`Portfolio`**](Identity/Portfolio/)        | Site institucional e portfólio estático       | SvelteKit, Vite, Static       | [`GabrielFrigo4/gabrielfrigo`](https://github.com/GabrielFrigo4/gabrielfrigo)   |
-|                | [**`Profile`**](Identity/Profile/)            | README especial do perfil do GitHub           | Markdown, Shields.io, Mermaid | [`GabrielFrigo4/GabrielFrigo4`](https://github.com/GabrielFrigo4/GabrielFrigo4) |
-|                | **`Resumes`**                                 | Acervo de currículos e cartas de apresentação | LaTeX, Make, GitHub Actions   | 🔒 Privado (clonável via `make clone`)                                          |
-| **`OSS`**      | [**`PackageKit`**](OSS/PackageKit/)           | Gerenciamento agnóstico de pacotes            | C, GLib, Polkit               | [`PackageKit/PackageKit`](https://github.com/PackageKit/PackageKit)             |
+| Categoria        | Módulo                                        | Foco & Responsabilidade                       | Tecnologias                            | Acesso / Repositório                                                            |
+| :--------------- | :-------------------------------------------- | :-------------------------------------------- | :------------------------------------- | :------------------------------------------------------------------------------ |
+| **`Graphics`**   | [**`RNG Engine`**](Graphics/RNG%20Engine/)    | Engine e runtime 2D/3D perto do metal         | C23/C++23, SDL3, SDL_GPU, Lua 5.5      | [`GabrielFrigo4/rng-engine`](https://github.com/GabrielFrigo4/rng-engine)       |
+|                  | [**`PyForm`**](Graphics/PyForm/)              | Motor gráfico procedural e laboratório OpenGL | Python 3.12, ModernGL, GLFW, GLSL      | [`GabrielFrigo4/pyform`](https://github.com/GabrielFrigo4/pyform)               |
+| **`Systems`**    | [**`Posix Socket`**](Systems/Posix%20Socket/) | Servidor HTTP concorrente explorando FDs      | C23, POSIX.1, FreeBSD kqueue           | [`GabrielFrigo4/unix-sock`](https://github.com/GabrielFrigo4/unix-sock)         |
+|                  | [**`BSD Library`**](Systems/BSD%20Library/)   | Standard BSD Libraries (SBL) em C23           | C23, bmake, BSD 3-Clause               | [`GabrielFrigo4/SBL`](https://github.com/GabrielFrigo4/SBL)                     |
+|                  | [**`BSD Emacs`**](Systems/BSD%20Emacs/)       | Arquitetura gráfica e kernel C23 + Lua        | C23, SDL3, SDL_GPU, Lua 5.5            | [`GabrielFrigo4/bsd-emacs`](https://github.com/GabrielFrigo4/bsd-emacs)         |
+|                  | [**`Orb Kernel`**](Systems/Orb%20Kernel/)     | Microkernel assíncrono para Lua               | Rust, Tokio, Lua 5.5                   | [`GabrielFrigo4/orb`](https://github.com/GabrielFrigo4/orb)                     |
+| **`Tools`**      | **`Ollama Vision`**                           | Pipeline paleográfico local de manuscritos    | Python, OpenCV, Ollama, Gemma 4, PyQt6 | 🔒 Privado (clonável via `make clone`)                                          |
+| **`Laboratory`** | **`Computer Systems`**                        | CS:APP Attack Lab e binários x86_64           | C, Assembly x86_64, GDB                | 🔒 Privado (clonável via `make clone`)                                          |
+|                  | **`Symbolic Sorcery`**                        | Computação simbólica e homoiconicidade        | Common Lisp, SBCL                      | 🔒 Privado (clonável via `make clone`)                                          |
+|                  | **`ArqZoo`**                                  | Estruturas de dados espaciais e fluxos        | Rust, Cargo                            | 🔒 Privado (clonável via `make clone`)                                          |
+| **`Identity`**   | [**`Portfolio`**](Identity/Portfolio/)        | Site institucional e portfólio estático       | SvelteKit, Vite, Static                | [`GabrielFrigo4/gabrielfrigo`](https://github.com/GabrielFrigo4/gabrielfrigo)   |
+|                  | [**`Profile`**](Identity/Profile/)            | README especial do perfil do GitHub           | Markdown, Shields.io, Mermaid          | [`GabrielFrigo4/GabrielFrigo4`](https://github.com/GabrielFrigo4/GabrielFrigo4) |
+|                  | **`Resumes`**                                 | Acervo de currículos e cartas de apresentação | LaTeX, Make, GitHub Actions            | 🔒 Privado (clonável via `make clone`)                                          |
 
 ---
 
@@ -71,11 +70,18 @@ make clone
 
 ### Operações com o Makefile
 
-```sh
-make status
-make pull
-make test
-```
+| Comando       | Descrição                                                        |
+| :------------ | :--------------------------------------------------------------- |
+| `make help`   | Exibe o catálogo interativo de comandos disponíveis              |
+| `make clone`  | Inicializa submódulos públicos e clona repositórios privados     |
+| `make status` | Exibe o status Git dos submódulos públicos e repositórios locais |
+| `make pull`   | Atualiza todos os submódulos e repositórios com o GitHub         |
+| `make test`   | Valida a integridade e sintaxe dos shell scripts e ganchos       |
+| `make audit`  | Executa auditoria estática de integridade, submódulos e padrões  |
+| `make format` | Formata recursivamente arquivos do hub com Prettier (exceto OSS) |
+| `make ci`     | Executa a pipeline local completa de validação integrada         |
+| `make hooks`  | Configura e ativa os ganchos Git locais com permissões `0755`    |
+| `make clean`  | Remove caches, ambientes virtuais e artefatos temporários        |
 
 ---
 

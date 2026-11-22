@@ -9,7 +9,18 @@ MAKEFLAGS += --no-print-directory -s
 
 .PHONY: help clone pull upgit status test audit format prettier lint-format hooks ci main clean
 
-REPOS = Identity/Resumes "Labs/Computer Systems" "Labs/Symbolic Sorcery" Labs/ArqZoo "Engines/Ollama Vision"
+PRIVATE_REPOS = \
+	"Identity/Resumes:GabrielFrigo4/resumes" \
+	"Laboratory/Computer Systems:GabrielFrigo4/ComputerSystems" \
+	"Laboratory/Symbolic Sorcery:GabrielFrigo4/symbolic-sorcery" \
+	"Laboratory/ArqZoo:GabrielFrigo4/ArqZoo" \
+	"Tools/Ollama Vision:GabrielFrigo4/ollama-vision"
+
+PRETTIER_FIND = find . -type f \
+	\( -name "*.md" -o -name "*.json" -o -name "*.jsonc" -o -name "*.yml" -o -name "*.yaml" -o -name "*.html" -o -name "*.css" \) \
+	-not -path "*/OSS/*" -not -path "*/.git/*" -not -path "*/.venv/*" -not -path "*/node_modules/*" \
+	-not -path "*/var/*" -not -path "*/tmp/*" -not -path "*/build/*" -not -path "*/dist/*" \
+	-not -path "*/target/*" -not -path "*/.cache/*" -not -path "*/Identity/Portfolio/*"
 
 ### ================================
 ### HELP & DOCUMENTATION
@@ -30,6 +41,7 @@ help:
 	cmd "hooks"          "Configura e aplica permissões canônicas em .githooks"; \
 	sec "Qualidade & Testes:"; \
 	cmd "test"           "Valida integridade e sintaxe de shell scripts"; \
+	cmd "audit"          "Executa auditoria estática de integridade, submódulos e padrões"; \
 	cmd "format"         "Formata recursivamente arquivos (MD, JSON, YAML, HTML, CSS) exceto OSS"; \
 	cmd "prettier"       "Formata recursivamente arquivos (MD, JSON, YAML, HTML, CSS) exceto OSS"; \
 	cmd "lint-format"    "Valida formatação recursiva sem alterar arquivos"; \
@@ -41,17 +53,10 @@ help:
 ### ================================
 ### REPOSITORIES ORCHESTRATION
 ### ================================
-PRIVATE_REPOS := \
-	"Identity/Resumes:GabrielFrigo4/resumes" \
-	"Labs/Computer Systems:GabrielFrigo4/ComputerSystems" \
-	"Labs/Symbolic Sorcery:GabrielFrigo4/symbolic-sorcery" \
-	"Labs/ArqZoo:GabrielFrigo4/ArqZoo" \
-	"Engines/Ollama Vision:GabrielFrigo4/ollama-vision"
-
 clone:
 	echo "📦 Inicializando submódulos públicos..."
 	git submodule update --init --recursive
-	echo "✅ Submódulos públicos inicializados!\n"
+	printf "✅ Submódulos públicos inicializados!\n\n"
 	echo "🔐 Verificando repositórios privados..."
 	for entry in $(PRIVATE_REPOS); do \
 		dir=$${entry%%:*}; \
@@ -73,7 +78,8 @@ clone:
 main:
 	echo "🌿 Alternando ecossistema para a branch main..."
 	git submodule foreach --quiet --recursive 'case "$$sm_path" in */OSS/*|OSS/*) exit 0 ;; esac; git checkout main 2> "/dev/null" || git switch main 2> "/dev/null" || true'
-	for r in $(REPOS); do \
+	for entry in $(PRIVATE_REPOS); do \
+		r=$${entry%%:*}; \
 		case "$$r" in */OSS/*|OSS/*) continue ;; esac; \
 		if [ -e "$$r/.git" ]; then \
 			echo "  🌿 $$r -> main"; \
@@ -82,13 +88,14 @@ main:
 			echo "  ⏭️  $$r: não clonado, pulando."; \
 		fi; \
 	done
-	echo "✅ Repositórios ativos configurados na branch main!\n"
+	printf "✅ Repositórios ativos configurados na branch main!\n\n"
 
 pull: main
 	echo "🔄 Sincronizando submódulos públicos..."
 	git submodule foreach --quiet --recursive 'case "$$sm_path" in */OSS/*|OSS/*) exit 0 ;; esac; echo "⬇️  Pulling $$sm_path..."; git pull --ff-only 2> "/dev/null" || git pull 2> "/dev/null" || echo "⚠️  Falha ao atualizar $$sm_path"'
 	echo "⬇️  Atualizando repositórios privados..."
-	for r in $(REPOS); do \
+	for entry in $(PRIVATE_REPOS); do \
+		r=$${entry%%:*}; \
 		case "$$r" in */OSS/*|OSS/*) continue ;; esac; \
 		if [ -e "$$r/.git" ]; then \
 			echo "⬇️  Pulling $$r..."; \
@@ -115,7 +122,8 @@ status:
 	git submodule status
 	echo ""
 	echo "=== 🔒 Repositórios Privados ==="
-	for r in $(REPOS); do \
+	for entry in $(PRIVATE_REPOS); do \
+		r=$${entry%%:*}; \
 		if [ -e "$$r/.git" ]; then \
 			echo "[$$(git -C "$$r" branch --show-current 2> "/dev/null" || echo "detached")] $$r:"; \
 			git -C "$$r" status -s; \
@@ -134,58 +142,82 @@ hooks:
 
 test:
 	echo "🧪 Validando integridade e scripts de automação..."
-	find . -name "*.sh" -not -path "*/.git/*" -not -path "*/OSS/*" -exec sh -n {} +
+	find . -type f -name "*.sh" -not -path "*/.git/*" -not -path "*/OSS/*" -not -path "*/.venv/*" -not -path "*/node_modules/*" -exec sh -n {} +
+	if [ -d ".githooks" ]; then \
+		find .githooks -type f -exec sh -n {} +; \
+	fi
 	echo "✅ Validação de sintaxe aprovada!"
+
+audit: test
+	echo "🔍 Executando auditoria estática de integridade e padrões..."
+	git submodule status | while read -r sha path rest; do \
+		case "$$sha" in \
+			U*) echo "❌ Conflito no submódulo: $$path" >&2; exit 1 ;; \
+		esac; \
+	done
+	if [ -d ".githooks" ]; then \
+		for h in .githooks/*; do \
+			if [ -f "$$h" ] && [ ! -x "$$h" ]; then \
+				echo "❌ Gancho sem permissão executável: $$h" >&2; \
+				exit 1; \
+			fi; \
+		done; \
+	fi
+	for entry in $(PRIVATE_REPOS); do \
+		r=$${entry%%:*}; \
+		if ! grep -Fxq "$$r/" .gitignore 2> "/dev/null" && ! grep -Fxq "/$$r/" .gitignore 2> "/dev/null" && ! grep -Fxq "$$r" .gitignore 2> "/dev/null"; then \
+			echo "❌ Repositório privado ausente do .gitignore: $$r" >&2; \
+			exit 1; \
+		fi; \
+	done
+	_tmp=$$(git ls-files | grep -E '(__pycache__/|\.pyc$$|\.DS_Store$$|\.bak$$|\.swp$$|\.tmp$$)' || true); \
+	if [ -n "$$_tmp" ]; then \
+		echo "❌ Arquivos temporários rastreados: $$_tmp" >&2; \
+		exit 1; \
+	fi
+	git ls-files | while IFS= read -r p; do \
+		if [ -f "$$p" ] && grep -q -E '^(<<<<<<< |>>>>>>> )' "$$p" 2> "/dev/null"; then \
+			echo "❌ Marcador de conflito encontrado em: $$p" >&2; \
+			exit 1; \
+		fi; \
+	done
+	echo "✅ Auditoria estática aprovada!"
 
 format:
 	echo "🎨 Formatando arquivos (MD, JSON, YAML, HTML, CSS) com Prettier recursivamente (exceto OSS)..."
+	_run() { $(PRETTIER_FIND) -exec "$$@" --write {} +; }; \
 	if command -v prettier > "/dev/null" 2>&1; then \
-		find . -type f \( -name "*.md" -o -name "*.json" -o -name "*.jsonc" -o -name "*.yml" -o -name "*.yaml" -o -name "*.html" -o -name "*.css" \) \
-			-not -path "*/OSS/*" -not -path "*/.git/*" -not -path "*/.venv/*" -not -path "*/node_modules/*" \
-			-not -path "*/var/*" -not -path "*/tmp/*" -not -path "*/build/*" -not -path "*/dist/*" \
-			-not -path "*/target/*" -not -path "*/.cache/*" -not -path "*/Identity/Portfolio/*" \
-			-exec prettier --write {} +; \
-		if [ -f "Identity/Portfolio/Makefile" ]; then \
-			(cd Identity/Portfolio && $(MAKE) format 2> "/dev/null" || true); \
-		fi; \
-		echo "✅ Todos os arquivos do Personal foram formatados recursivamente (exceto OSS)!"; \
+		_run prettier; \
 	elif command -v npx > "/dev/null" 2>&1; then \
-		find . -type f \( -name "*.md" -o -name "*.json" -o -name "*.jsonc" -o -name "*.yml" -o -name "*.yaml" -o -name "*.html" -o -name "*.css" \) \
-			-not -path "*/OSS/*" -not -path "*/.git/*" -not -path "*/.venv/*" -not -path "*/node_modules/*" \
-			-not -path "*/var/*" -not -path "*/tmp/*" -not -path "*/build/*" -not -path "*/dist/*" \
-			-not -path "*/target/*" -not -path "*/.cache/*" -not -path "*/Identity/Portfolio/*" \
-			-exec npx --yes prettier --write {} +; \
-		if [ -f "Identity/Portfolio/Makefile" ]; then \
-			(cd Identity/Portfolio && $(MAKE) format 2> "/dev/null" || true); \
-		fi; \
-		echo "✅ Todos os arquivos do Personal foram formatados recursivamente (exceto OSS)!"; \
+		_run npx --yes prettier; \
 	else \
 		echo "⚠️ Prettier não encontrado no PATH."; \
-	fi
+		exit 0; \
+	fi; \
+	if [ -f "Identity/Portfolio/Makefile" ]; then \
+		(cd Identity/Portfolio && $(MAKE) format 2> "/dev/null" || true); \
+	fi; \
+	echo "✅ Todos os arquivos do Personal foram formatados recursivamente (exceto OSS)!"
 
 prettier: format
 
 lint-format:
 	echo "🔍 Validando formatação (MD, JSON, YAML, HTML, CSS) com Prettier..."
+	_run() { $(PRETTIER_FIND) -exec "$$@" --check {} +; }; \
 	if command -v prettier > "/dev/null" 2>&1; then \
-		find . -type f \( -name "*.md" -o -name "*.json" -o -name "*.jsonc" -o -name "*.yml" -o -name "*.yaml" -o -name "*.html" -o -name "*.css" \) \
-			-not -path "*/OSS/*" -not -path "*/.git/*" -not -path "*/.venv/*" -not -path "*/node_modules/*" \
-			-not -path "*/var/*" -not -path "*/tmp/*" -not -path "*/build/*" -not -path "*/dist/*" \
-			-not -path "*/target/*" -not -path "*/.cache/*" -not -path "*/Identity/Portfolio/*" \
-			-exec prettier --check {} +; \
-		echo "✅ Formatação 100% em conformidade!"; \
+		_run prettier || exit 1; \
 	elif command -v npx > "/dev/null" 2>&1; then \
-		find . -type f \( -name "*.md" -o -name "*.json" -o -name "*.jsonc" -o -name "*.yml" -o -name "*.yaml" -o -name "*.html" -o -name "*.css" \) \
-			-not -path "*/OSS/*" -not -path "*/.git/*" -not -path "*/.venv/*" -not -path "*/node_modules/*" \
-			-not -path "*/var/*" -not -path "*/tmp/*" -not -path "*/build/*" -not -path "*/dist/*" \
-			-not -path "*/target/*" -not -path "*/.cache/*" -not -path "*/Identity/Portfolio/*" \
-			-exec npx --yes prettier --check {} +; \
-		echo "✅ Formatação 100% em conformidade!"; \
+		_run npx --yes prettier || exit 1; \
 	else \
 		echo "ℹ️ Prettier não instalado; pulando validação."; \
-	fi
+		exit 0; \
+	fi; \
+	if [ -f "Identity/Portfolio/Makefile" ] && [ -d "Identity/Portfolio/node_modules" ]; then \
+		(cd Identity/Portfolio && $(MAKE) lint 2> "/dev/null" || true); \
+	fi; \
+	echo "✅ Formatação 100% em conformidade!"
 
-ci: test lint-format status
+ci: test audit lint-format status
 	echo "✅ Pipeline local aprovada!"
 
 ### ================================
@@ -194,7 +226,8 @@ ci: test lint-format status
 clean:
 	echo "🧹 Limpando artefatos, caches e ambientes virtuais em todos os módulos do Personal..."
 	git submodule foreach --quiet --recursive 'case "$$sm_path" in */OSS/*|OSS/*) exit 0 ;; esac; [ -f Makefile ] && (cd . && $(MAKE) clean 2> "/dev/null" || true)' 2> "/dev/null" || true
-	for r in $(REPOS); do \
+	for entry in $(PRIVATE_REPOS); do \
+		r=$${entry%%:*}; \
 		case "$$r" in */OSS/*|OSS/*) continue ;; esac; \
 		if [ -e "$$r/Makefile" ]; then \
 			(cd "$$r" && $(MAKE) clean) 2> "/dev/null" || true; \

@@ -1,21 +1,17 @@
-[submodule "Identity/Portfolio"]
-	path = Identity/Portfolio
-	url = https://github.com/GabrielFrigo4/gabrielfrigo.git
-	branch = main
-[submodule "Identity/Profile"]
-	path = Identity/Profile
-	url = https://github.com/GabrielFrigo4/GabrielFrigo4.git
-	branch = main
-[submodule "Engines/RNG Engine"]
-	path = Engines/RNG Engine
+[submodule "Graphics/RNG Engine"]
+	path = Graphics/RNG Engine
 	url = https://github.com/GabrielFrigo4/rng-engine.git
+	branch = main
+[submodule "Graphics/PyForm"]
+	path = Graphics/PyForm
+	url = https://github.com/GabrielFrigo4/pyform.git
 	branch = main
 [submodule "Systems/Posix Socket"]
 	path = Systems/Posix Socket
 	url = https://github.com/GabrielFrigo4/unix-sock.git
 	branch = main
-[submodule "Systems/BSD Lib"]
-	path = Systems/BSD Lib
+[submodule "Systems/BSD Library"]
+	path = Systems/BSD Library
 	url = https://github.com/GabrielFrigo4/SBL.git
 	branch = main
 [submodule "Systems/BSD Emacs"]
@@ -26,15 +22,11 @@
 	path = Systems/Orb Kernel
 	url = https://github.com/GabrielFrigo4/orb.git
 	branch = main
-[submodule "OSS/ModernGL"]
-	path = OSS/ModernGL
-	url = https://github.com/ModernGL/ModernGL.git
+[submodule "Identity/Portfolio"]
+	path = Identity/Portfolio
+	url = https://github.com/GabrielFrigo4/gabrielfrigo.git
 	branch = main
-	[submodule "OSS/PackageKit"]
-	path = OSS/PackageKit
-	url = https://github.com/PackageKit/PackageKit.git
-	branch = main
-[submodule "Games/PyForm"]
-	path = Games/PyForm
-	url = https://github.com/GabrielFrigo4/pyform.git
+[submodule "Identity/Profile"]
+	path = Identity/Profile
+	url = https://github.com/GabrielFrigo4/GabrielFrigo4.git
 	branch = main
