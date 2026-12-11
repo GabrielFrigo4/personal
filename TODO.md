@@ -4,7 +4,7 @@
 
 ---
 
-## 📊 Status dos Módulos & Sistemas
+## 📊 Matriz de Maturidade
 
 | Módulo                | Categoria      | Visibilidade |    Maturidade    | Tecnologias Centrais                   |
 | :-------------------- | :------------- | :----------: | :--------------: | :------------------------------------- |
@@ -25,6 +25,6 @@
 
 ---
 
-## 🎯 Backlog & Tarefas
+## 📌 Backlog & Próximas Evoluções
 
 _Nenhuma tarefa pendente no momento._

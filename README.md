@@ -7,7 +7,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![C / C++](https://img.shields.io/badge/Language-C_%2F_C++-00599C?logo=cplusplus&logoColor=white)](Systems/)
-[![Rust](https://img.shields.io/badge/Language-Rust-DEA584?logo=rust&logoColor=white)](Systems/Orb%20Kernel/)
+[![Rust](https://img.shields.io/badge/Language-Rust-DEA584?logo=rust&logoColor=white)](<Systems/Orb Kernel/>)
 [![CI](https://github.com/GabrielFrigo4/personal/actions/workflows/ci.yml/badge.svg)](https://github.com/GabrielFrigo4/personal/actions/workflows/ci.yml)
 [![Ecosystem](https://img.shields.io/badge/Ecosystem-Federated_Hub-purple.svg)](https://github.com/GabrielFrigo4)
 
@@ -37,12 +37,12 @@ flowchart TD
 
 | Categoria        | Módulo                                        | Foco & Responsabilidade                       | Tecnologias                            | Acesso / Repositório                                                            |
 | :--------------- | :-------------------------------------------- | :-------------------------------------------- | :------------------------------------- | :------------------------------------------------------------------------------ |
-| **`Graphics`**   | [**`RNG Engine`**](Graphics/RNG%20Engine/)    | Engine e runtime 2D/3D perto do metal         | C23/C++23, SDL3, SDL_GPU, Lua 5.5      | [`GabrielFrigo4/rng-engine`](https://github.com/GabrielFrigo4/rng-engine)       |
+| **`Graphics`**   | [**`RNG Engine`**](<Graphics/RNG Engine/>)    | Engine e runtime 2D/3D perto do metal         | C23/C++23, SDL3, SDL_GPU, Lua 5.5      | [`GabrielFrigo4/rng-engine`](https://github.com/GabrielFrigo4/rng-engine)       |
 |                  | [**`PyForm`**](Graphics/PyForm/)              | Motor gráfico procedural e laboratório OpenGL | Python 3.12, ModernGL, GLFW, GLSL      | [`GabrielFrigo4/pyform`](https://github.com/GabrielFrigo4/pyform)               |
-| **`Systems`**    | [**`Posix Socket`**](Systems/Posix%20Socket/) | Servidor HTTP concorrente explorando FDs      | C23, POSIX.1, FreeBSD kqueue           | [`GabrielFrigo4/unix-sock`](https://github.com/GabrielFrigo4/unix-sock)         |
-|                  | [**`BSD Library`**](Systems/BSD%20Library/)   | Standard BSD Libraries (SBL) em C23           | C23, bmake, BSD 3-Clause               | [`GabrielFrigo4/SBL`](https://github.com/GabrielFrigo4/SBL)                     |
-|                  | [**`BSD Emacs`**](Systems/BSD%20Emacs/)       | Arquitetura gráfica e kernel C23 + Lua        | C23, SDL3, SDL_GPU, Lua 5.5            | [`GabrielFrigo4/bsd-emacs`](https://github.com/GabrielFrigo4/bsd-emacs)         |
-|                  | [**`Orb Kernel`**](Systems/Orb%20Kernel/)     | Microkernel assíncrono para Lua               | Rust, Tokio, Lua 5.5                   | [`GabrielFrigo4/orb`](https://github.com/GabrielFrigo4/orb)                     |
+| **`Systems`**    | [**`Posix Socket`**](<Systems/Posix Socket/>) | Servidor HTTP concorrente explorando FDs      | C23, POSIX.1, FreeBSD kqueue           | [`GabrielFrigo4/unix-sock`](https://github.com/GabrielFrigo4/unix-sock)         |
+|                  | [**`BSD Library`**](<Systems/BSD Library/>)   | Standard BSD Libraries (SBL) em C23           | C23, bmake, BSD 3-Clause               | [`GabrielFrigo4/SBL`](https://github.com/GabrielFrigo4/SBL)                     |
+|                  | [**`BSD Emacs`**](<Systems/BSD Emacs/>)       | Arquitetura gráfica e kernel C23 + Lua        | C23, SDL3, SDL_GPU, Lua 5.5            | [`GabrielFrigo4/bsd-emacs`](https://github.com/GabrielFrigo4/bsd-emacs)         |
+|                  | [**`Orb Kernel`**](<Systems/Orb Kernel/>)     | Microkernel assíncrono para Lua               | Rust, Tokio, Lua 5.5                   | [`GabrielFrigo4/orb`](https://github.com/GabrielFrigo4/orb)                     |
 | **`Tools`**      | **`Ollama Vision`**                           | Pipeline paleográfico local de manuscritos    | Python, OpenCV, Ollama, Gemma 4, PyQt6 | 🔒 Privado (clonável via `make clone`)                                          |
 | **`Laboratory`** | **`Computer Systems`**                        | CS:APP Attack Lab e binários x86_64           | C, Assembly x86_64, GDB                | 🔒 Privado (clonável via `make clone`)                                          |
 |                  | **`Symbolic Sorcery`**                        | Computação simbólica e homoiconicidade        | Common Lisp, SBCL                      | 🔒 Privado (clonável via `make clone`)                                          |
