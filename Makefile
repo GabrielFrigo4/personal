@@ -18,7 +18,7 @@ PRIVATE_REPOS = \
 
 PRETTIER_FIND = find . -type f \
 	\( -name "*.md" -o -name "*.json" -o -name "*.jsonc" -o -name "*.yml" -o -name "*.yaml" -o -name "*.html" -o -name "*.css" \) \
-	-not -path "*/OSS/*" -not -path "*/.git/*" -not -path "*/.venv/*" -not -path "*/node_modules/*" \
+	-not -path "*/.git/*" -not -path "*/.venv/*" -not -path "*/node_modules/*" \
 	-not -path "*/var/*" -not -path "*/tmp/*" -not -path "*/build/*" -not -path "*/dist/*" \
 	-not -path "*/target/*" -not -path "*/.cache/*" -not -path "*/Identity/Portfolio/*"
 
@@ -84,7 +84,7 @@ clone:
 
 main:
 	echo "🌿 Alternando ecossistema para a branch main..."
-	git submodule foreach --quiet --recursive 'case "$$sm_path" in */OSS/*|OSS/*) exit 0 ;; esac; git checkout main 2> "/dev/null" || git switch main 2> "/dev/null" || true'
+	git submodule foreach --quiet --recursive 'git checkout main 2> "/dev/null" || git switch main 2> "/dev/null" || true'
 	for entry in $(PRIVATE_REPOS); do \
 		r=$${entry%%:*}; \
 		case "$$r" in */OSS/*|OSS/*) continue ;; esac; \
@@ -98,7 +98,7 @@ main:
 	$(UI) ok "Repositórios ativos configurados na branch main!"
 pull: main
 	$(UI) step "Sincronizando submódulos públicos..."
-	git submodule foreach --quiet --recursive 'case "$$sm_path" in */OSS/*|OSS/*) exit 0 ;; esac; echo "⬇️  Pulling $$sm_path..."; git pull --ff-only 2> "/dev/null" || git pull 2> "/dev/null" || $(UI) warn "Falha ao atualizar $$sm_path"'
+	git submodule foreach --quiet --recursive 'echo "⬇️  Pulling $$sm_path..."; git pull --ff-only 2> "/dev/null" || git pull 2> "/dev/null" || $(UI) warn "Falha ao atualizar $$sm_path"'
 	echo "⬇️  Atualizando repositórios privados..."
 	for entry in $(PRIVATE_REPOS); do \
 		r=$${entry%%:*}; \
@@ -111,7 +111,7 @@ pull: main
 	$(UI) ok "Sincronização concluída!"
 upgit:
 	$(UI) step "Atualizando repositórios Git..."
-	find . -not -path "*/OSS/*" \( -type d -name ".git" -print -prune \) -o -not -path "*/OSS/*" \( -type f -name ".git" -print \) 2> "/dev/null" | awk '{ n=split($$0, a, "/"); print n, $$0 }' | sort -n -k1,1 | cut -d' ' -f2- | while read -r g; do \
+	find . \( -type d -name ".git" -print -prune \) -o \( -type f -name ".git" -print \) 2> "/dev/null" | awk '{ n=split($$0, a, "/"); print n, $$0 }' | sort -n -k1,1 | cut -d' ' -f2- | while read -r g; do \
 		d="$$(dirname "$$g")"; \
 		case "$$d" in */OSS/*|OSS/*) continue ;; esac; \
 		echo "# ----------------------------------------------------------------"; \
@@ -145,7 +145,7 @@ hooks:
 	$(UI) ok "Hooks configurados com sucesso em .githooks!"
 test:
 	$(UI) step "Validando integridade e scripts de automação..."
-	find . -type f -name "*.sh" -not -path "*/.git/*" -not -path "*/OSS/*" -not -path "*/.venv/*" -not -path "*/node_modules/*" -exec sh -n {} +
+	find . -type f -name "*.sh" -not -path "*/.git/*" -not -path "*/.venv/*" -not -path "*/node_modules/*" -exec sh -n {} +
 	if [ -d ".githooks" ]; then \
 		find .githooks -type f -exec sh -n {} +; \
 	fi
@@ -223,7 +223,7 @@ ci: test audit lint-format status
 ### ================================
 clean:
 	$(UI) step "Limpando artefatos, caches e ambientes virtuais em todos os módulos do Personal..."
-	git submodule foreach --quiet --recursive 'case "$$sm_path" in */OSS/*|OSS/*) exit 0 ;; esac; [ -f Makefile ] && (cd . && $(MAKE) clean 2> "/dev/null" || true)' 2> "/dev/null" || true
+	git submodule foreach --quiet --recursive '[ -f Makefile ] && (cd . && $(MAKE) clean 2> "/dev/null" || true)' 2> "/dev/null" || true
 	for entry in $(PRIVATE_REPOS); do \
 		r=$${entry%%:*}; \
 		case "$$r" in */OSS/*|OSS/*) continue ;; esac; \
@@ -232,10 +232,10 @@ clean:
 		fi; \
 	done
 	rm -rf .venv
-	find . -type d -name "__pycache__" -not -path "*/OSS/*" -exec rm -rf {} + 2> "/dev/null" || true
-	find . -type d -name ".pytest_cache" -not -path "*/OSS/*" -exec rm -rf {} + 2> "/dev/null" || true
-	find . -type d -name ".ruff_cache" -not -path "*/OSS/*" -exec rm -rf {} + 2> "/dev/null" || true
-	find . -type d -name ".mypy_cache" -not -path "*/OSS/*" -exec rm -rf {} + 2> "/dev/null" || true
+	find . -type d -name "__pycache__" -exec rm -rf {} + 2> "/dev/null" || true
+	find . -type d -name ".pytest_cache" -exec rm -rf {} + 2> "/dev/null" || true
+	find . -type d -name ".ruff_cache" -exec rm -rf {} + 2> "/dev/null" || true
+	find . -type d -name ".mypy_cache" -exec rm -rf {} + 2> "/dev/null" || true
 	$(UI) ok "Limpeza do Personal concluída!"
 
 ### ================================
