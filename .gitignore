@@ -101,3 +101,14 @@ vgcore.*
 *.asc
 id_rsa*
 id_ed25519*
+
+# template:sync:local:start personal
+# ================================================================
+# PROJECT & STACK SPECIFIC ARTIFACTS
+# ================================================================
+Identity/Resumes/
+Laboratory/Computer Systems/
+Laboratory/Symbolic Sorcery/
+Laboratory/ArqZoo/
+Tools/Ollama Vision/
+# template:sync:local:end personal
