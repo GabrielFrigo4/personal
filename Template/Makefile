@@ -145,10 +145,7 @@ check:
 	$(UI) ok "Validação estática aprovada"
 
 test:
-	$(UI) step "Executando suíte de testes..."
-	$(PY) -c "from pathlib import Path; import subprocess, sys; rc = subprocess.call([sys.executable, '-B', '-X', 'utf8', '-m', 'unittest', 'discover', '-s', 'tests', '-p', 'test_*.py', '-v']) if Path('tests').is_dir() and sys.version_info >= (3, 11) else 0; sys.exit(rc)"
-	$(DOCTEST_OPTIONAL)
-	$(UI) ok "Todos os testes aprovados"
+	$(TASKS) test
 
 audit:
 	$(TASKS) audit
