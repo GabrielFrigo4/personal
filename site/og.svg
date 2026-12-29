@@ -23,8 +23,8 @@
   <!-- Title & Subtitle -->
   <text x="88" y="256" fill="#e9eff8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="56" font-weight="700" letter-spacing="-1">Gabriel Frigo</text>
   <text x="88" y="318" fill="#e9eff8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="38" font-weight="600" letter-spacing="-0.5">Engenharia de sistemas, do silício ao produto.</text>
-  <text x="88" y="378" fill="#97aac3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="23">6 hubs federados, PolyCTF e projetos autorais em baixa abstração,</text>
-  <text x="88" y="410" fill="#97aac3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="23">computação gráfica, UNIX e otimização combinatória.</text>
+  <text x="88" y="378" fill="#97aac3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="23">8 sites: 6 hubs federados, PolyCTF e Network Flow em sistemas,</text>
+  <text x="88" y="410" fill="#97aac3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="23">computação gráfica, fundamentos UNIX e otimização combinatória.</text>
 
   <!-- Hub pills -->
   <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" font-weight="600">
@@ -32,16 +32,16 @@
     <text x="126" y="498" fill="#58a6ff" text-anchor="middle">env</text>
     <rect x="176" y="476" width="76" height="34" rx="7" fill="#3dd6c6" fill-opacity="0.14" stroke="#3dd6c6" stroke-opacity="0.45"/>
     <text x="214" y="498" fill="#3dd6c6" text-anchor="middle">fnd</text>
-    <rect x="264" y="476" width="76" height="34" rx="7" fill="#f5b942" fill-opacity="0.14" stroke="#f5b942" stroke-opacity="0.45"/>
-    <text x="302" y="498" fill="#f5b942" text-anchor="middle">lab</text>
+    <rect x="264" y="476" width="76" height="34" rx="7" fill="#c084fc" fill-opacity="0.14" stroke="#c084fc" stroke-opacity="0.45"/>
+    <text x="302" y="498" fill="#c084fc" text-anchor="middle">lab</text>
     <rect x="352" y="476" width="76" height="34" rx="7" fill="#38e59a" fill-opacity="0.14" stroke="#38e59a" stroke-opacity="0.45"/>
     <text x="390" y="498" fill="#38e59a" text-anchor="middle">edu</text>
     <rect x="440" y="476" width="76" height="34" rx="7" fill="#f5b942" fill-opacity="0.14" stroke="#f5b942" stroke-opacity="0.45"/>
     <text x="478" y="498" fill="#f5b942" text-anchor="middle">vnt</text>
     <rect x="528" y="476" width="76" height="34" rx="7" fill="#fb7185" fill-opacity="0.14" stroke="#fb7185" stroke-opacity="0.45"/>
     <text x="566" y="498" fill="#fb7185" text-anchor="middle">ctf</text>
-    <rect x="616" y="476" width="84" height="34" rx="7" fill="#a78bfa" fill-opacity="0.14" stroke="#a78bfa" stroke-opacity="0.45"/>
-    <text x="658" y="498" fill="#a78bfa" text-anchor="middle">flow</text>
+    <rect x="616" y="476" width="84" height="34" rx="7" fill="#38bdf8" fill-opacity="0.14" stroke="#38bdf8" stroke-opacity="0.45"/>
+    <text x="658" y="498" fill="#38bdf8" text-anchor="middle">flow</text>
   </g>
 
   <!-- Technical marker -->

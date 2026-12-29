@@ -11,6 +11,7 @@ import argparse
 from dataclasses import dataclass
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -151,27 +152,53 @@ BROWSER_CANDIDATES: tuple[str, ...] = (
     "chromium",
     "chromium-browser",
     "google-chrome",
+    "chrome",
     "brave-browser",
     "librewolf",
+    "msedge",
 )
+
+
+def _find_browser() -> str | None:
+    for candidate in BROWSER_CANDIDATES:
+        browser = shutil.which(candidate)
+        if browser:
+            return browser
+    if sys.platform == "win32":
+        win_roots = (
+            os.environ.get("PROGRAMFILES"),
+            os.environ.get("PROGRAMFILES(X86)"),
+            os.environ.get("LOCALAPPDATA"),
+        )
+        win_rel_paths = (
+            Path("Microsoft") / "Edge" / "Application" / "msedge.exe",
+            Path("Google") / "Chrome" / "Application" / "chrome.exe",
+        )
+        for root in win_roots:
+            if not root:
+                continue
+            for rel in win_rel_paths:
+                candidate_path = Path(root) / rel
+                if candidate_path.is_file():
+                    return str(candidate_path)
+    return None
 
 
 def open_urls(urls: list[str]) -> None:
     """Abre todas as URLs numa unica chamada do navegador para evitar race condition no KDE 6."""
     if not urls:
         return
-    for candidate in BROWSER_CANDIDATES:
-        browser = shutil.which(candidate)
-        if browser:
-            try:
-                subprocess.Popen(
-                    [browser, *urls],
-                    stdout=subprocess.DEVNULL,
-                    stderr=subprocess.DEVNULL,
-                )
-                return
-            except OSError:
-                continue
+    browser = _find_browser()
+    if browser:
+        try:
+            subprocess.Popen(
+                [browser, *urls],
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+            )
+            return
+        except OSError:
+            pass
     for idx, url in enumerate(urls):
         if idx > 0:
             time.sleep(0.35)

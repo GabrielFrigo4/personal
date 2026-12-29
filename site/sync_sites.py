@@ -34,11 +34,22 @@ TARGET_SITES = (
 )
 
 
-def _sha256(path: Path) -> str:
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+def _configure_stdio() -> None:
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8", errors="replace")
+
+
+def _sha256_bytes(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+
+def _normalized_lf(data: bytes) -> bytes:
+    return data.replace(b"\r\n", b"\n")
 
 
 def main(argv: list[str] | None = None) -> int:
+    _configure_stdio()
     parser = argparse.ArgumentParser(
         description="Sincroniza ou audita eco-theme.css e eco-nav.js em todos os sites."
     )
@@ -49,41 +60,87 @@ def main(argv: list[str] | None = None) -> int:
     )
     args = parser.parse_args(argv)
 
+    src_data: dict[str, bytes] = {}
     src_hashes: dict[str, str] = {}
+    src_norm_hashes: dict[str, str] = {}
     for asset in SHARED_ASSETS:
         src = SOURCE_DIR / asset
         if not src.is_file():
             print(f"ERRO: fonte ausente: {src}", file=sys.stderr)
             return 1
-        src_hashes[asset] = _sha256(src)
+        try:
+            raw = src.read_bytes()
+        except OSError as exc:
+            print(f"ERRO: falha ao ler fonte {src}: {exc}", file=sys.stderr)
+            return 1
+        src_data[asset] = raw
+        src_hashes[asset] = _sha256_bytes(raw)
+        src_norm_hashes[asset] = _sha256_bytes(_normalized_lf(raw))
 
     drifts = 0
+    missing_dirs: list[str] = []
+    copy_errors = 0
     synced = 0
     for rel in TARGET_SITES:
         dst_dir = WORKSPACE_ROOT / rel
         if not dst_dir.is_dir():
-            print(f"AVISO: diretorio ausente: {rel}", file=sys.stderr)
+            print(f"ERRO: diretorio ausente: {rel}", file=sys.stderr)
+            missing_dirs.append(rel)
             drifts += 1
             continue
         for asset in SHARED_ASSETS:
             src = SOURCE_DIR / asset
             dst = dst_dir / asset
-            same = dst.is_file() and _sha256(dst) == src_hashes[asset]
+            try:
+                dst_raw = dst.read_bytes() if dst.is_file() else None
+            except OSError as exc:
+                print(f"ERRO: falha ao ler destino {rel}/{asset}: {exc}", file=sys.stderr)
+                copy_errors += 1
+                drifts += 1
+                continue
+
+            same = dst_raw is not None and _sha256_bytes(dst_raw) == src_hashes[asset]
             if same:
                 continue
+
+            eol_only = (
+                dst_raw is not None
+                and _sha256_bytes(_normalized_lf(dst_raw)) == src_norm_hashes[asset]
+            )
             if args.check:
-                print(f"DRIFT: {rel}/{asset}")
+                suffix = " (EOL drift)" if eol_only else ""
+                print(f"DRIFT: {rel}/{asset}{suffix}", file=sys.stderr)
                 drifts += 1
             else:
-                shutil.copy2(src, dst)
-                synced += 1
+                try:
+                    shutil.copy2(src, dst)
+                    synced += 1
+                except OSError as exc:
+                    print(f"ERRO: falha ao copiar {rel}/{asset}: {exc}", file=sys.stderr)
+                    copy_errors += 1
 
     if args.check:
         if drifts:
-            print(f"FALHA: {drifts} arquivo(s) fora de sincronia. Rode: python3 Personal/site/sync_sites.py")
+            print(
+                f"FALHA: {drifts} arquivo(s)/diretorio(s) fora de sincronia. "
+                "Rode: python3 Personal/site/sync_sites.py",
+                file=sys.stderr,
+            )
             return 1
         print(f"OK: {len(TARGET_SITES) + 1} sites 100% sincronizados (SHA-256 identico).")
         return 0
+
+    if missing_dirs or copy_errors:
+        parts: list[str] = []
+        if missing_dirs:
+            parts.append(f"{len(missing_dirs)} diretorio(s) ausente(s): {', '.join(missing_dirs)}")
+        if copy_errors:
+            parts.append(f"{copy_errors} erro(s) de I/O")
+        print(
+            f"FALHA: {synced} arquivo(s) sincronizado(s), mas houve {'; '.join(parts)}.",
+            file=sys.stderr,
+        )
+        return 1
 
     print(f"OK: {synced} arquivo(s) sincronizado(s) em {len(TARGET_SITES)} sites.")
     return 0
