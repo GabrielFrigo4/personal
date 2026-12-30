@@ -79,14 +79,14 @@ py -3 -B .scripts/tasks test
 
 ## 🧭 Isolamento Multi-Stack & Compatibilidade BSD/OpenRC
 
-| Stack         | Diretórios de Saída / Cache        | Regra de Isolamento                          |
-| :------------ | :--------------------------------- | :------------------------------------------- |
-| `C` / `C++`   | `build/`, `bin/`                   | Sem artefatos soltos na raiz; flags estritas |
-| `Rust`        | `target/`                          | Manifesto `Cargo.toml` local por projeto     |
-| `Python`      | `.venv/`, `__pycache__/`           | Stdlib em automações; `-B` para zero cache   |
-| `SvelteKit`   | `node_modules/`, `build/`, `.svelte-kit/` | Dependências locais fora do controle Git |
-| `Common Lisp` | `build/`, cache XDG                | Sistemas ASDF isolados sem poluir `$HOME`    |
-| `LaTeX`       | `build/`, `dist/`                  | Compilação isolada fora do diretório fonte   |
+| Stack         | Diretórios de Saída / Cache               | Regra de Isolamento                          |
+| :------------ | :---------------------------------------- | :------------------------------------------- |
+| `C` / `C++`   | `build/`, `bin/`                          | Sem artefatos soltos na raiz; flags estritas |
+| `Rust`        | `target/`                                 | Manifesto `Cargo.toml` local por projeto     |
+| `Python`      | `.venv/`, `__pycache__/`                  | Stdlib em automações; `-B` para zero cache   |
+| `SvelteKit`   | `node_modules/`, `build/`, `.svelte-kit/` | Dependências locais fora do controle Git     |
+| `Common Lisp` | `build/`, cache XDG                       | Sistemas ASDF isolados sem poluir `$HOME`    |
+| `LaTeX`       | `build/`, `dist/`                         | Compilação isolada fora do diretório fonte   |
 
 - **XDG Base Directory:** configurações, dados, estado e caches respeitam `XDG_CONFIG_HOME`, `XDG_DATA_HOME`, `XDG_STATE_HOME` e `XDG_CACHE_HOME` com fallback POSIX seguro.
 - **BSD & OpenRC:** scripts em `#!/usr/bin/env sh` com `set -eu` e sem `sed -i`; `Makefile` compatível com `bmake`, `gmake` e `pdpmake`; serviços `#!/sbin/openrc-run` aceitos pela política estática em `.scripts/lib/policy.py`.
