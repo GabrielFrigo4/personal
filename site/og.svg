@@ -18,7 +18,7 @@
   <rect x="88" y="96" width="48" height="48" rx="10" fill="#a78bfa" fill-opacity="0.14" stroke="#a78bfa" stroke-opacity="0.5" stroke-width="1.5"/>
   <text x="112" y="128" fill="#a78bfa" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="22" font-weight="700" text-anchor="middle">GF</text>
   <text x="154" y="117" fill="#a78bfa" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" letter-spacing="2">PORTAL DO ECOSSISTEMA</text>
-  <text x="154" y="138" fill="#97aac3" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14">gabrielfrigo.dev.br</text>
+  <text x="154" y="138" fill="#97aac3" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14">hub.gabrielfrigo.dev.br</text>
 
   <!-- Title & Subtitle -->
   <text x="88" y="256" fill="#e9eff8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="56" font-weight="700" letter-spacing="-1">Gabriel Frigo</text>
@@ -48,5 +48,5 @@
   <text x="1112" y="500" fill="#687b95" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" text-anchor="end">ZERO CDNS // CSP ESTRITO</text>
   <line x1="88" y1="538" x2="1112" y2="538" stroke="#202c3d" stroke-width="1"/>
   <text x="88" y="564" fill="#687b95" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13">Personal Hub // Graphics, Systems, Tools, Laboratory &amp; Identity</text>
-  <text x="1112" y="564" fill="#a78bfa" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" text-anchor="end">https://gabrielfrigo.dev.br/</text>
+  <text x="1112" y="564" fill="#a78bfa" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" text-anchor="end">https://hub.gabrielfrigo.dev.br/</text>
 </svg>

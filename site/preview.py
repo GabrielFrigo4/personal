@@ -31,7 +31,7 @@ class SiteSpec:
 
 
 SITES: tuple[SiteSpec, ...] = (
-    SiteSpec("portal", 8080, "Personal/site", "https://gabrielfrigo.dev.br", "Personal Hub"),
+    SiteSpec("portal", 8080, "Personal/site", "https://hub.gabrielfrigo.dev.br", "Personal Hub"),
     SiteSpec("env", 8081, "Environment/site", "https://env.gabrielfrigo.dev.br", "Environment Hub"),
     SiteSpec("fnd", 8082, "Foundation/site", "https://fnd.gabrielfrigo.dev.br", "Foundation Hub"),
     SiteSpec("lab", 8083, "Research/site", "https://lab.gabrielfrigo.dev.br", "Research Hub"),
