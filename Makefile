@@ -14,7 +14,7 @@ PY  = $(PYTHON) -B -X utf8
 UI  = $(PY) .scripts/_ui.py
 HUB = $(PY) .scripts/hub.py
 
-ACTIONS_REPOS = . Graphics/PyForm "Graphics/RNG Engine" Identity/Portfolio Identity/Profile Identity/Resumes Laboratory/ArqZoo "Laboratory/Computer Systems" "Laboratory/Symbolic Sorcery" "Systems/BSD Emacs" "Systems/BSD Library" "Systems/Orb Kernel" "Systems/Posix Socket" "Tools/Ollama Vision"
+ACTIONS_REPOS = . Graphics/PyForm "Graphics/RNG Engine" Identity/Portfolio Identity/GabrielFrigo4 Identity/Resumes Laboratory/ArqZoo "Laboratory/Computer Systems" "Laboratory/Symbolic Sorcery" "Systems/BSD Emacs" "Systems/BSD Library" "Systems/Orbs Kernel" "Systems/Posix Socket" "Tools/Ollama Vision"
 
 .PHONY: actions actions-audit actions-logs actions-logs-all actions-rerun actions-cancel \
 	help clone pull upgit status test audit format prettier lint-format hooks ci main clean \

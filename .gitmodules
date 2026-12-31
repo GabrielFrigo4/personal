@@ -8,25 +8,25 @@
 	branch = main
 [submodule "Systems/Posix Socket"]
 	path = Systems/Posix Socket
-	url = https://github.com/GabrielFrigo4/unix-sock.git
+	url = https://github.com/GabrielFrigo4/posix-socket.git
 	branch = main
 [submodule "Systems/BSD Library"]
 	path = Systems/BSD Library
-	url = https://github.com/GabrielFrigo4/SBL.git
+	url = https://github.com/GabrielFrigo4/bsd-library.git
 	branch = main
 [submodule "Systems/BSD Emacs"]
 	path = Systems/BSD Emacs
 	url = https://github.com/GabrielFrigo4/bsd-emacs.git
 	branch = main
-[submodule "Systems/Orb Kernel"]
-	path = Systems/Orb Kernel
-	url = https://github.com/GabrielFrigo4/orb.git
+[submodule "Systems/Orbs Kernel"]
+	path = Systems/Orbs Kernel
+	url = https://github.com/GabrielFrigo4/orbs-kernel.git
 	branch = main
 [submodule "Identity/Portfolio"]
 	path = Identity/Portfolio
-	url = https://github.com/GabrielFrigo4/gabrielfrigo.git
+	url = https://github.com/GabrielFrigo4/portfolio.git
 	branch = main
-[submodule "Identity/Profile"]
-	path = Identity/Profile
+[submodule "Identity/GabrielFrigo4"]
+	path = Identity/GabrielFrigo4
 	url = https://github.com/GabrielFrigo4/GabrielFrigo4.git
 	branch = main

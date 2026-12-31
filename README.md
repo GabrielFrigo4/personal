@@ -9,7 +9,7 @@
 [![Site](https://img.shields.io/badge/Site-hub.gabrielfrigo.dev.br-0ea5e9?logo=googlechrome&logoColor=white)](https://hub.gabrielfrigo.dev.br)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![C / C++](https://img.shields.io/badge/Language-C_%2F_C++-00599C?logo=cplusplus&logoColor=white)](Systems/)
-[![Rust](https://img.shields.io/badge/Language-Rust-DEA584?logo=rust&logoColor=white)](<Systems/Orb Kernel/>)
+[![Rust](https://img.shields.io/badge/Language-Rust-DEA584?logo=rust&logoColor=white)](<Systems/Orbs Kernel/>)
 [![CI](https://github.com/GabrielFrigo4/personal/actions/workflows/ci.yml/badge.svg)](https://github.com/GabrielFrigo4/personal/actions/workflows/ci.yml)
 [![Ecosystem](https://img.shields.io/badge/Ecosystem-Federated_Hub-purple.svg)](https://github.com/GabrielFrigo4)
 
@@ -26,10 +26,10 @@ flowchart TD
     subgraph PH ["🚀 Personal Hub"]
         direction TB
         GFX["🎨 Graphics<br/>RNG Engine (C23/C++23 • SDL3 • Lua) • PyForm (Python • ModernGL)"]
-        SYS["⚙️ Systems<br/>Posix Socket • BSD Library (C23) • BSD Emacs (C23/SDL3) • Orb Kernel (Rust+Lua)"]
+        SYS["⚙️ Systems<br/>Posix Socket • BSD Library (C23) • BSD Emacs (C23/SDL3) • Orbs Kernel (Rust+Lua)"]
         TLS["🛠️ Tools<br/>Ollama Vision (Python • OpenCV • Gemma 4 • PyQt6)"]
         LAB["🔬 Laboratory<br/>Computer Systems • Symbolic Sorcery • ArqZoo"]
-        IDN["🌐 Identity<br/>Portfolio • Profile • Resumes"]
+        IDN["🌐 Identity<br/>Portfolio • GabrielFrigo4 • Resumes"]
     end
 ```
 
@@ -37,21 +37,21 @@ flowchart TD
 
 ## 🧩 Os Componentes do Personal
 
-| Categoria        | Módulo                                        | Foco & Responsabilidade                       | Tecnologias                            | Acesso / Repositório                                                            |
-| :--------------- | :-------------------------------------------- | :-------------------------------------------- | :------------------------------------- | :------------------------------------------------------------------------------ |
-| **`Graphics`**   | [**`RNG Engine`**](<Graphics/RNG Engine/>)    | Engine e runtime 2D/3D perto do metal         | C23/C++23, SDL3, SDL_GPU, Lua 5.5      | [`GabrielFrigo4/rng-engine`](https://github.com/GabrielFrigo4/rng-engine)       |
-|                  | [**`PyForm`**](Graphics/PyForm/)              | Motor gráfico procedural e laboratório OpenGL | Python 3.12, ModernGL, GLFW, GLSL      | [`GabrielFrigo4/pyform`](https://github.com/GabrielFrigo4/pyform)               |
-| **`Systems`**    | [**`Posix Socket`**](<Systems/Posix Socket/>) | Servidor HTTP concorrente explorando FDs      | C23, POSIX.1, FreeBSD kqueue           | [`GabrielFrigo4/unix-sock`](https://github.com/GabrielFrigo4/unix-sock)         |
-|                  | [**`BSD Library`**](<Systems/BSD Library/>)   | Standard BSD Libraries (SBL) em C23           | C23, bmake, BSD 3-Clause               | [`GabrielFrigo4/SBL`](https://github.com/GabrielFrigo4/SBL)                     |
-|                  | [**`BSD Emacs`**](<Systems/BSD Emacs/>)       | Arquitetura gráfica e kernel C23 + Lua        | C23, SDL3, SDL_GPU, Lua 5.5            | [`GabrielFrigo4/bsd-emacs`](https://github.com/GabrielFrigo4/bsd-emacs)         |
-|                  | [**`Orb Kernel`**](<Systems/Orb Kernel/>)     | Microkernel assíncrono para Lua               | Rust, Tokio, Lua 5.5                   | [`GabrielFrigo4/orb`](https://github.com/GabrielFrigo4/orb)                     |
-| **`Tools`**      | **`Ollama Vision`**                           | Pipeline paleográfico local de manuscritos    | Python, OpenCV, Ollama, Gemma 4, PyQt6 | 🔒 Privado (clonável via `make clone`)                                          |
-| **`Laboratory`** | **`Computer Systems`**                        | CS:APP Attack Lab e binários x86_64           | C, Assembly x86_64, GDB                | 🔒 Privado (clonável via `make clone`)                                          |
-|                  | **`Symbolic Sorcery`**                        | Computação simbólica e homoiconicidade        | Common Lisp, SBCL                      | 🔒 Privado (clonável via `make clone`)                                          |
-|                  | **`ArqZoo`**                                  | Estruturas de dados espaciais e fluxos        | Rust, Cargo                            | 🔒 Privado (clonável via `make clone`)                                          |
-| **`Identity`**   | [**`Portfolio`**](Identity/Portfolio/)        | Site institucional e portfólio estático       | SvelteKit, Vite, Static                | [`GabrielFrigo4/gabrielfrigo`](https://github.com/GabrielFrigo4/gabrielfrigo)   |
-|                  | [**`Profile`**](Identity/Profile/)            | README especial do perfil do GitHub           | Markdown, Shields.io, Mermaid          | [`GabrielFrigo4/GabrielFrigo4`](https://github.com/GabrielFrigo4/GabrielFrigo4) |
-|                  | **`Resumes`**                                 | Acervo de currículos e cartas de apresentação | LaTeX, Make, GitHub Actions            | 🔒 Privado (clonável via `make clone`)                                          |
+| Categoria        | Módulo                                         | Foco & Responsabilidade                       | Tecnologias                            | Acesso / Repositório                                                            |
+| :--------------- | :--------------------------------------------- | :-------------------------------------------- | :------------------------------------- | :------------------------------------------------------------------------------ |
+| **`Graphics`**   | [**`RNG Engine`**](<Graphics/RNG Engine/>)     | Engine e runtime 2D/3D perto do metal         | C23/C++23, SDL3, SDL_GPU, Lua 5.5      | [`GabrielFrigo4/rng-engine`](https://github.com/GabrielFrigo4/rng-engine)       |
+|                  | [**`PyForm`**](Graphics/PyForm/)               | Motor gráfico procedural e laboratório OpenGL | Python 3.12, ModernGL, GLFW, GLSL      | [`GabrielFrigo4/pyform`](https://github.com/GabrielFrigo4/pyform)               |
+| **`Systems`**    | [**`Posix Socket`**](<Systems/Posix Socket/>)  | Servidor HTTP concorrente explorando FDs      | C23, POSIX.1, FreeBSD kqueue           | [`GabrielFrigo4/posix-socket`](https://github.com/GabrielFrigo4/posix-socket)   |
+|                  | [**`BSD Library`**](<Systems/BSD Library/>)    | Standard BSD Libraries (SBL) em C23           | C23, bmake, BSD 3-Clause               | [`GabrielFrigo4/bsd-library`](https://github.com/GabrielFrigo4/bsd-library)     |
+|                  | [**`BSD Emacs`**](<Systems/BSD Emacs/>)        | Arquitetura gráfica e kernel C23 + Lua        | C23, SDL3, SDL_GPU, Lua 5.5            | [`GabrielFrigo4/bsd-emacs`](https://github.com/GabrielFrigo4/bsd-emacs)         |
+|                  | [**`Orbs Kernel`**](<Systems/Orbs Kernel/>)    | Microkernel assíncrono para Lua               | Rust, Tokio, Lua 5.5                   | [`GabrielFrigo4/orbs-kernel`](https://github.com/GabrielFrigo4/orbs-kernel)     |
+| **`Tools`**      | **`Ollama Vision`**                            | Pipeline paleográfico local de manuscritos    | Python, OpenCV, Ollama, Gemma 4, PyQt6 | 🔒 Privado (clonável via `make clone`)                                          |
+| **`Laboratory`** | **`Computer Systems`**                         | CS:APP Attack Lab e binários x86_64           | C, Assembly x86_64, GDB                | 🔒 Privado (clonável via `make clone`)                                          |
+|                  | **`Symbolic Sorcery`**                         | Computação simbólica e homoiconicidade        | Common Lisp, SBCL                      | 🔒 Privado (clonável via `make clone`)                                          |
+|                  | **`ArqZoo`**                                   | Estruturas de dados espaciais e fluxos        | Rust, Cargo                            | 🔒 Privado (clonável via `make clone`)                                          |
+| **`Identity`**   | [**`Portfolio`**](Identity/Portfolio/)         | Site institucional e portfólio estático       | SvelteKit, Vite, Static                | [`GabrielFrigo4/portfolio`](https://github.com/GabrielFrigo4/portfolio)         |
+|                  | [**`GabrielFrigo4`**](Identity/GabrielFrigo4/) | README especial do perfil do GitHub           | Markdown, Shields.io, Mermaid          | [`GabrielFrigo4/GabrielFrigo4`](https://github.com/GabrielFrigo4/GabrielFrigo4) |
+|                  | **`Resumes`**                                  | Acervo de currículos e cartas de apresentação | LaTeX, Make, GitHub Actions            | 🔒 Privado (clonável via `make clone`)                                          |
 
 ---
 
