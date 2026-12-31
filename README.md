@@ -2,11 +2,11 @@
 
 > **Orquestrador Federado de Computação Gráfica, Sistemas, Ferramentas & Laboratório**<br />
 > _O quartel-general de desenvolvimento autoral e exploração de sistemas de Gabriel Frigo._<br />
-> 🌐 **Portal oficial:** [https://gabrielfrigo.dev.br](https://gabrielfrigo.dev.br)
+> 🌐 **Portal oficial:** [https://hub.gabrielfrigo.dev.br](https://hub.gabrielfrigo.dev.br) • **Portfólio:** [https://home.gabrielfrigo.dev.br](https://home.gabrielfrigo.dev.br)
 
 <div align="center">
 
-[![Site](https://img.shields.io/badge/Site-gabrielfrigo.dev.br-0ea5e9?logo=googlechrome&logoColor=white)](https://gabrielfrigo.dev.br)
+[![Site](https://img.shields.io/badge/Site-hub.gabrielfrigo.dev.br-0ea5e9?logo=googlechrome&logoColor=white)](https://hub.gabrielfrigo.dev.br)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![C / C++](https://img.shields.io/badge/Language-C_%2F_C++-00599C?logo=cplusplus&logoColor=white)](Systems/)
 [![Rust](https://img.shields.io/badge/Language-Rust-DEA584?logo=rust&logoColor=white)](<Systems/Orb Kernel/>)
